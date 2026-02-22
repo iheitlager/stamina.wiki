@@ -39,7 +39,7 @@ Write OpenSpec specifications covering all behavioral domains:
 3. **Write scenarios** — create Given-When-Then scenarios traced to specific test functions
 4. **Add traceability** — link every requirement to implementation files (with line numbers) and every scenario to test functions
 
-**Output for stamina**: 4 specs, 79 requirements, 88 scenarios, all traced.
+**Output for stamina**: 4 specs, 80 requirements, 98 scenarios, all traced (v1.1 after traceability audit).
 
 ### Step 4: Document architectural decisions (ADRs)
 
@@ -84,7 +84,20 @@ Review every "critical" and "high" finding. Classify each as:
 - **False positive** — metric artifact (e.g., closure instability)
 - **Context-dependent** — true for enterprise, irrelevant for library (e.g., technology score)
 
-### Step 8: Write recommendations
+### Step 8: Traceability audit (ADR-0019)
+
+Validate all specs against the ADR-0019 traceability metamodel for assurance-level compliance:
+
+1. **Structural check** — Every scenario must be nested under its parent requirement (CONTAINS edge), not in a flat section
+2. **IMPLEMENTED_BY coverage** — Every requirement must reference implementation files with line numbers
+3. **TESTED_BY coverage** — Every scenario must reference specific test functions
+4. **ADDRESSED_BY edges** — Requirements involving design decisions must link to their ADRs
+5. **Cross-spec traceability** — Specs must declare Related Specifications for inter-domain dependencies
+6. **Gap coverage** — Requirements without scenarios must have new scenarios written
+
+**Output for stamina**: 10 new scenarios added, 1 new requirement (CF-19), 16 ADR references added, 3 line number inaccuracies fixed. Final: 80 requirements, 98 scenarios, 100% coverage on all edge types.
+
+### Step 9: Write recommendations
 
 Even for a well-built codebase, provide actionable recommendations:
 - **Risk mitigation** — fork readiness, dependency pinning

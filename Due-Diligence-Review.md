@@ -37,10 +37,12 @@ The architecture is textbook. There are zero circular dependencies. The dependen
 | Artifact | Count | Description |
 |---|---|---|
 | OpenSpec specs | 4 | Retry Core, Caller API, Configuration, Instrumentation |
-| Requirements | 79 | Formal MUST/SHOULD/MAY requirements traced to source |
-| Scenarios | 88 | Given-When-Then scenarios traced to test functions |
+| Requirements | 80 | Formal MUST/SHOULD/MAY requirements traced to source |
+| Scenarios | 98 | Given-When-Then scenarios traced to test functions |
 | ADRs | 7 | Architectural Decision Records reverse-engineered from code |
+| ADR references | 16 | ADDRESSED_BY edges from requirements to ADRs |
 | Design patterns | 6 | Documented patterns (Null Object, Protocol Extension, etc.) |
+| Traceability | 100% | All requirements have IMPLEMENTED_BY, all scenarios have TESTED_BY |
 
 ## Architecture
 
